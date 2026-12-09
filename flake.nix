@@ -31,31 +31,25 @@
             version = "0.1.0";
             src = lib.cleanSourceWith {
               src = ./.;
-              filter = path: type:
+              filter =
+                path: type:
                 let
                   base = baseNameOf path;
                 in
-                # Keep sources, dune metadata, tests needed at build time.
-                # Exclude Nix/git noise and large vendor trees from the build
-                # input when not required for compilation; conformance tests
-                # are run from the repo checkout in checks below.
                 !(lib.hasSuffix ".nix" base)
                 && base != "flake.lock"
                 && base != ".git"
                 && base != "result"
                 && base != "docs"
-                && base != "vendor";
+                && base != "vendor"
+                && base != "examples";
             };
 
-            propagatedBuildInputs = with ocamlPackages; [
-              angstrom
-            ];
+            propagatedBuildInputs = with ocamlPackages; [ angstrom ];
 
-            checkInputs = with ocamlPackages; [
-              alcotest
-            ];
+            checkInputs = with ocamlPackages; [ alcotest ];
 
-            doCheck = false; # full suite runs in flake checks with vendor tree
+            doCheck = true;
           };
         in
         {
@@ -87,19 +81,26 @@
 
           checks = {
             build = lox;
-            # Smoke check: binary is on PATH and rejects excess arguments (exit 64).
-            # Full unit/conformance checks replace this as milestones land.
-            cli-smoke = pkgs.runCommand "lox-cli-smoke" {
-              nativeBuildInputs = [ lox ];
-            } ''
-              set +e
-              lox a b
-              code=$?
-              set -e
-              test "$code" -eq 64
-              mkdir -p "$out"
-              echo ok > "$out/result"
-            '';
+            cli-smoke =
+              pkgs.runCommand "lox-cli-smoke"
+                { nativeBuildInputs = [ lox ]; }
+                ''
+                  set +e
+                  lox a b
+                  code=$?
+                  set -e
+                  test "$code" -eq 64
+                  mkdir -p "$out"
+                  echo ok > "$out/result"
+                '';
+            conformance =
+              pkgs.runCommand "lox-conformance"
+                { nativeBuildInputs = [ lox ]; }
+                ''
+                  lox-conformance ${./vendor/craftinginterpreters-tests} "$(command -v lox)"
+                  mkdir -p "$out"
+                  echo ok > "$out/result"
+                '';
           };
         }
       );
