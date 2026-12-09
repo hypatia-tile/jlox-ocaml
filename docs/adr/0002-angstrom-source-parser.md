@@ -1,6 +1,6 @@
 # ADR 0002: Angstrom parser over source text
 
-* Status: Accepted
+* Status: Superseded by [ADR 0006](0006-angstrom-lexer-recursive-descent-parser.md)
 * Date: 2026-12-09
 * Related: [investigation.md](../investigation.md), module `Parse`
 

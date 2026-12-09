@@ -1,0 +1,8 @@
+print "hello from lox";
+print 1 + 2 * 3;
+
+fun greet(name) {
+  print "hi, " + name;
+}
+
+greet("world");

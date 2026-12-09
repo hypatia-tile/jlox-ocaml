@@ -1,8 +1,18 @@
 (library
  (name lox_lib)
  (public_name lox.lib)
- (libraries angstrom)
- (modules diagnostic driver))
+ (libraries angstrom unix)
+ (modules
+  diagnostic
+  syntax
+  token
+  scan
+  parse
+  value
+  env
+  resolve
+  eval
+  driver))
 
 (executable
  (name main)
@@ -10,3 +20,9 @@
  (libraries lox_lib)
  (modules main)
  (flags :standard -open Lox_lib))
+
+(executable
+ (name conformance)
+ (public_name lox-conformance)
+ (libraries unix str)
+ (modules conformance))

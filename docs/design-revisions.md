@@ -7,5 +7,14 @@ milestone status.
 
 ## Revision log
 
-_No revisions yet. The initial design in `design-initial.md` is still the active
-plan at the time of this file’s creation._
+### 2026-12-09 — Front-end split (ADR 0006)
+
+**Change:** Prefer Angstrom tokenization plus recursive-descent parsing over a
+scannerless Angstrom grammar (ADR 0002).
+
+**Motivation:** jlox-compatible diagnostics and panic-mode recovery map cleanly
+onto an explicit token stream; Angstrom remains the combinator library for
+lexing.
+
+**Impact on plan:** M1 delivers `Scan` + `Parse` together rather than a single
+`Parse` module over characters. Later milestones unchanged.

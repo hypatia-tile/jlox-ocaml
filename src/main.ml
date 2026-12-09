@@ -11,17 +11,20 @@ let read_file path =
   close_in ic;
   s
 
-let run_source source =
-  let result = Driver.run source in
+let run_source ~isolated source =
+  let result =
+    if isolated then Driver.run_isolated source else Driver.run source
+  in
   if result.stdout <> "" then print_string result.stdout;
   if result.diagnostics <> [] then
     Diagnostic.report_all stderr result.diagnostics;
-  if result.diagnostics <> [] then exit 65;
-  if result.runtime_error then exit 70
+  if result.runtime_error then exit 70;
+  if result.diagnostics <> [] then exit 65
 
 let run_file path =
   let source = read_file path in
-  run_source source
+  (* Each file gets a fresh interpreter, matching jlox’s process-per-file tests. *)
+  run_source ~isolated:true source
 
 let run_prompt () =
   try

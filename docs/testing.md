@@ -2,54 +2,41 @@
 
 ## Categories
 
-| Category | Purpose | Location |
-|----------|---------|----------|
-| Unit (Alcotest) | Parser fragments, environments, value printing, harness annotation parsing | `test/unit` |
-| Conformance | Language semantics vs official Lox programs | `vendor/craftinginterpreters-tests` via OCaml harness |
-| Flake checks | Reproducible gate: package build + tests | `nix flake check` |
+| Category | Purpose | How to run |
+|----------|---------|------------|
+| Unit (Alcotest) | Lexer edge cases, value printing, truthiness | `dune runtest` / package `doCheck` |
+| Conformance | jlox-compatible Lox semantics | `lox-conformance vendor/craftinginterpreters-tests $(which lox)` |
+| Flake checks | Reproducible gate | `nix flake check` |
 
-## Relation to language semantics
+## Conformance suite
 
-Conformance tests encode observable behavior: printed values, compile diagnostics,
-runtime errors, and process exit codes. Passing them is evidence of jlox-compatible
-Lox semantics, not of internal structural parity with jlox.
+Vendored from
+[munificent/craftinginterpreters](https://github.com/munificent/craftinginterpreters)
+revision `4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4` under
+`vendor/craftinginterpreters-tests`.
 
-Unit tests cover invariants that are awkward to observe from `.lox` files alone
-(for example map depths after resolution, or pure parsing of a snippet).
+The OCaml harness understands:
 
-## Running tests
+* `// expect: …`
+* `// Error…` / `// [line N] Error…` (and `[java line N]` / `[c line N]`)
+* `// expect runtime error: …`
 
-```bash
-nix develop
-dune runtest          # unit tests once present
+Skip set mirrors the official **jlox** suite: `scanning/`, `expressions/`,
+`limit/`, `benchmark/`, and `number/nan_equality.lox`.
 
-nix flake check       # package + configured checks
+### Verified result (x86_64-linux)
+
+```
+Passed: 239  Failed: 0  Total: 239
 ```
 
-Conformance invocation (once the harness exists):
+## Relation to semantics
 
-```bash
-dune exec -- lox_conformance vendor/craftinginterpreters-tests
-```
-
-## Skip policy
-
-Aligned with the official `jlox` suite:
-
-* `test/scanning`, `test/expressions` — chapter tooling, not full interpreter
-* `test/limit/*` — clox VM limits
-* `test/number/nan_equality.lox` — Java NaN equality quirk
-
-Any additional skips must be listed in [limitations.md](limitations.md) with
-rationale.
+Conformance tests assert observable behavior (prints, diagnostics, exit codes).
+Unit tests lock invariants that suite annotations do not state directly, notably
+tokenization of `123.` / `123.foo` ([issue 001](issues/001-number-dot-backtracking.md)).
 
 ## Honesty
 
-* Do not edit expected output in vendored tests to hide interpreter bugs.
-* Distinguish implemented, verified, unverified, and deferred behavior in status
-  docs and the final report.
-
-## Current status
-
-At environment bootstrap, only a placeholder package build check exists. Unit and
-conformance harnesses land with their milestones.
+Expected outputs in vendored tests are not modified to hide defects. Additional
+skips beyond the jlox set must be listed in [limitations.md](limitations.md).

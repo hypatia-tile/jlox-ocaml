@@ -37,59 +37,59 @@ exist to justify it) but precedes classes (methods amplify scope mistakes).
 
 ### M1 — Parse expressions and print statements
 
-* [ ] `Syntax` ADTs for needed nodes
-* [ ] Angstrom grammar for expressions + `print` + program
-* [ ] Diagnostic formatting
-* [ ] Unit tests for parsing samples
+* [x] `Syntax` ADTs for needed nodes
+* [x] Angstrom grammar for expressions + `print` + program
+* [x] Diagnostic formatting
+* [x] Unit tests for parsing samples
 
 ### M2 — Evaluate expressions
 
-* [ ] `Value` + stringify compatible with jlox printing
-* [ ] `Eval` for expression subset
-* [ ] End-to-end `print` programs
+* [x] `Value` + stringify compatible with jlox printing
+* [x] `Eval` for expression subset
+* [x] End-to-end `print` programs
 
 ### M3 — Variables and blocks
 
-* [ ] `var`, identifier, assignment
-* [ ] Block scopes via `Env`
-* [ ] Official tests under `test/variable` (subset without resolver checks)
+* [x] `var`, identifier, assignment
+* [x] Block scopes via `Env`
+* [x] Official tests under `test/variable` (subset without resolver checks)
 
 ### M4 — Control flow and logic
 
-* [ ] `if` / `while` / `for` / `and` / `or`
-* [ ] Official tests under `if`, `while`, `for`, `logical_operator`
+* [x] `if` / `while` / `for` / `and` / `or`
+* [x] Official tests under `if`, `while`, `for`, `logical_operator`
 
 ### M5 — Functions
 
-* [ ] `fun`, call, arity checks, `return`, `clock`
-* [ ] Closures via environment capture
-* [ ] Official `function` / `closure` / `call` tests that do not require resolver static errors
+* [x] `fun`, call, arity checks, `return`, `clock`
+* [x] Closures via environment capture
+* [x] Official `function` / `closure` / `call` tests that do not require resolver static errors
 
 ### M6 — Resolver
 
-* [ ] Scope stack, local depths, static errors
-* [ ] Wire depths into `Eval`
-* [ ] Remaining variable/closure/return top-level tests
+* [x] Scope stack, local depths, static errors
+* [x] Wire depths into `Eval`
+* [x] Remaining variable/closure/return top-level tests
 
 ### M7–M8 — OOP
 
-* [ ] Class declarations, methods, fields, `this`, `init`
-* [ ] Inheritance and `super`
-* [ ] Official `class`, `method`, `field`, `constructor`, `this`, `super`, `inheritance` tests
+* [x] Class declarations, methods, fields, `this`, `init`
+* [x] Inheritance and `super`
+* [x] Official `class`, `method`, `field`, `constructor`, `this`, `super`, `inheritance` tests
 
 ### M9 — Harness and flake check
 
-* [ ] OCaml conformance runner
-* [ ] Skip set aligned with jlox
-* [ ] `nix flake check` green on verified platform
-* [ ] README usage instructions
+* [x] OCaml conformance runner
+* [x] Skip set aligned with jlox
+* [x] `nix flake check` green on verified platform
+* [x] README usage instructions
 
 ### M10 — Documentation closure
 
-* [ ] Final architecture
-* [ ] Issue records for real problems encountered
-* [ ] Reading guide (architectural + historical paths)
-* [ ] Known limitations + final report
+* [x] Final architecture
+* [x] Issue records for real problems encountered
+* [x] Reading guide (architectural + historical paths)
+* [x] Known limitations + final report
 
 ## Commit policy
 
@@ -101,4 +101,4 @@ precedes code.
 
 ## Resume state
 
-M0 complete on x86_64-linux (`nix build`, CLI smoke check). Next step: M1.
+All milestones M0–M10 complete on x86_64-linux. Conformance 239/239.

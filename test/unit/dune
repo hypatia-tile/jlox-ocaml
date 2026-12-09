@@ -1,0 +1,4 @@
+(tests
+ (names test_scan test_value)
+ (libraries lox_lib alcotest)
+ (flags :standard -open Lox_lib))
