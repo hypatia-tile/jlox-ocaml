@@ -3,6 +3,12 @@
 Two complementary paths. Prefer the architectural path to understand the finished
 system; prefer the historical path to understand how decisions evolved.
 
+## Dependency path (libraries on their own terms)
+
+Before or alongside the architectural path, study third-party tools with
+[docs/deps/README.md](deps/README.md). Recommended order: **Angstrom → Dune →
+Nix flakes → Alcotest**, using the standalone demos under `examples/learning/`.
+
 ## Architectural path
 
 ### 1. Language and goals
@@ -27,7 +33,8 @@ system; prefer the historical path to understand how decisions evolved.
 ### 3. Front end
 
 * **Objective:** Connect Angstrom lexing to recursive-descent parsing.
-* **Read:** ADR 0006; [issue 001](issues/001-number-dot-backtracking.md)
+* **Read:** [deps/angstrom.md](deps/angstrom.md); ADR 0006;
+  [issue 001](issues/001-number-dot-backtracking.md)
 * **Code:** `src/scan.ml`, `src/parse.ml`, `src/syntax.ml`
 * **Check yourself:** Why must `123.` not be a single number token? How does
   panic-mode `synchronize` interact with the diagnostic list?
