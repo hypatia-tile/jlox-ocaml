@@ -1,0 +1,11 @@
+_build/
+result
+result-*
+.merlin
+*.install
+.nix-shell
+.direnv/
+*~
+*.swp
+.vscode/
+.idea/
