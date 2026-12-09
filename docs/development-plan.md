@@ -29,11 +29,11 @@ exist to justify it) but precedes classes (methods amplify scope mistakes).
 
 ### M0 — Nix + Dune skeleton
 
-* [ ] `flake.nix` / `flake.lock`
-* [ ] `devShells`, `packages.default`, `checks`
-* [ ] Dune project compiling a placeholder binary
-* [ ] ADR for Nix/OCaml packaging
-* [ ] Document environment setup
+* [x] `flake.nix` / `flake.lock`
+* [x] `devShells`, `packages.default`, `checks`
+* [x] Dune project compiling a placeholder binary
+* [x] ADR for Nix/OCaml packaging
+* [x] Document environment setup
 
 ### M1 — Parse expressions and print statements
 
@@ -101,4 +101,4 @@ precedes code.
 
 ## Resume state
 
-At repository initialization, no milestones are complete. Next step: M0.
+M0 complete on x86_64-linux (`nix build`, CLI smoke check). Next step: M1.

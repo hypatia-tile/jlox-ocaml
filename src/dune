@@ -1,0 +1,12 @@
+(library
+ (name lox_lib)
+ (public_name lox.lib)
+ (libraries angstrom)
+ (modules diagnostic driver))
+
+(executable
+ (name main)
+ (public_name lox)
+ (libraries lox_lib)
+ (modules main)
+ (flags :standard -open Lox_lib))
