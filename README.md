@@ -50,6 +50,7 @@ jlox-oriented suite reports **239/239** passes via `lox-conformance`.
 | [docs/issues/](docs/issues/) | Significant engineering issues |
 | [docs/testing.md](docs/testing.md) | Verification strategy |
 | [docs/reading-guide.md](docs/reading-guide.md) | How to study the project |
+| [docs/deps/](docs/deps/) | Learning guides for Angstrom, Dune, Nix, Alcotest |
 | [docs/final-report.md](docs/final-report.md) | Completion summary |
 | [docs/limitations.md](docs/limitations.md) | Known gaps |
 

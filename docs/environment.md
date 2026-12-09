@@ -73,3 +73,6 @@ expressions; it does not claim that a build was executed on that hardware.
 ## Consequential decisions
 
 See [ADR 0003](adr/0003-nix-flakes-dune.md).
+
+For a conceptual learning path through Nix, Dune, and Angstrom (with standalone
+demos), see [deps/README.md](deps/README.md).
