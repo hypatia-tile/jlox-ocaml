@@ -9,7 +9,7 @@ let test_reverse () =
   Alcotest.(check string) "reverse" "cba" (reverse "abc")
 
 let test_fail_message_shape () =
-  (* Shows expected-before-actual: swap these to see Alcotest's output. *)
+  (* Change the expected 3 to 4 to see Alcotest's expected/actual output. *)
   Alcotest.(check int) "length" 3 (String.length "lox")
 
 let () =
