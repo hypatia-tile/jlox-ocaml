@@ -101,6 +101,31 @@
                   mkdir -p "$out"
                   echo ok > "$out/result"
                 '';
+            # The package source leaves out examples/, so build the demos here.
+            learning-demos =
+              pkgs.runCommandCC "lox-learning-demos"
+                {
+                  nativeBuildInputs = with ocamlPackages; [
+                    ocaml
+                    dune_3
+                    findlib
+                  ];
+                  buildInputs = with ocamlPackages; [
+                    angstrom
+                    alcotest
+                  ];
+                }
+                ''
+                  cp ${./dune-project} dune-project
+                  cp -r ${./examples/learning} learning
+                  chmod -R u+w learning
+                  dune build ./learning
+                  for demo in angstrom/backtracking angstrom/numbers alcotest/demo; do
+                    "./_build/default/learning/$demo.exe"
+                  done
+                  mkdir -p "$out"
+                  echo ok > "$out/result"
+                '';
           };
         }
       );
