@@ -43,10 +43,10 @@ simple `parse_string` entry point on complete source text.
 | Success | `return : 'a -> 'a t` | Ignore input; yield a value |
 | Failure | `fail : string -> _ t` | Always fail |
 | Bind | `(>>=) : 'a t -> ('a -> 'b t) -> 'b t` | Sequence; next parser depends on prior result |
-| Map | `(>>|) : 'a t -> ('a -> 'b) -> 'b t` | Transform a successful result |
+| Map | `(>>\|) : 'a t -> ('a -> 'b) -> 'b t` | Transform a successful result |
 | Then (keep right) | `( *> ) : _ t -> 'a t -> 'a t` | Run both; keep second result |
 | Then (keep left) | `( <* ) : 'a t -> _ t -> 'a t` | Run both; keep first result |
-| Choice | `(<|>) : 'a t -> 'a t -> 'a t` | Prefer left; backtrack into right on failure |
+| Choice | `(<\|>) : 'a t -> 'a t -> 'a t` | Prefer left; backtrack into right on failure |
 | Optional | `option : 'a -> 'a t -> 'a t` | On failure of `p`, succeed with default (and restore input) |
 | Run | `parse_string ~consume -> 'a t -> string -> ('a, string) result` | Execute against a complete string |
 

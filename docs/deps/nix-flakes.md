@@ -36,7 +36,7 @@ Authoritative references:
 ## Central abstractions
 
 | Abstraction | In this flake | Meaning |
-|-------------|'---------------|---------|
+|-------------|----------------|---------|
 | Input | `nixpkgs`, `flake-utils` | External dependency of the flake |
 | Lock | `flake.lock` | Concrete revisions of inputs |
 | Output | `packages.default`, `devShells.default`, `checks.*` | What `nix build` / `develop` / `check` use |
