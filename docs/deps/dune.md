@@ -15,11 +15,11 @@ the concrete build graph.
 Authoritative docs:
 
 * [Overview](https://dune.readthedocs.io/en/stable/overview.html)
-* [Mental model](https://dune.readthedocs.io/en/stable/explanation/dune-mental-model.html)
+* [Mental model](https://dune.readthedocs.io/en/stable/explanation/mental-model.html)
 * [Quickstart](https://dune.readthedocs.io/en/stable/quick-start.html)
 * Stanza reference: [library](https://dune.readthedocs.io/en/stable/reference/dune/library.html),
   [executable](https://dune.readthedocs.io/en/stable/reference/dune/executable.html),
-  [tests](https://dune.readthedocs.io/en/stable/reference/dune/tests.html)
+  [tests](https://dune.readthedocs.io/en/stable/reference/dune/test.html)
 
 ## Design philosophy
 
@@ -115,7 +115,7 @@ lists modules explicitly because several stanzas share `src/`).
    tiny hello world mentally against this repo’s layout.
 3. Read `dune-project` and `src/dune` side by side.
 4. Run `dune build`, `dune exec -- lox examples/hello.lox`, `dune runtest`.
-5. Read [mental model](https://dune.readthedocs.io/en/stable/explanation/dune-mental-model.html)
+5. Read [mental model](https://dune.readthedocs.io/en/stable/explanation/mental-model.html)
    if the `_build` tree still feels opaque.
 6. Continue with [nix-flakes.md](nix-flakes.md) to see how Nix wraps these same
    stanzas.

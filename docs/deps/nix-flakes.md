@@ -17,7 +17,7 @@ inputs (e.g. a `nixpkgs` revision) are pinned in `flake.lock`, and outputs
 
 Authoritative references:
 
-* [Nix flakes tutorial](https://nix.dev/tutorials/first-steps/nix-language)
+* [Nix language tutorial](https://nix.dev/tutorials/first-steps/nix-language)
 * [Flake command reference](https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-flake.html)
 * [nixpkgs OCaml chapter](https://nixos.org/manual/nixpkgs/stable/#ocaml) /
   [NixOS Wiki — OCaml](https://wiki.nixos.org/wiki/OCaml)
