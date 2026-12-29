@@ -15,7 +15,7 @@ data types and pattern matching (not the Visitor pattern).
 ```bash
 nix develop          # OCaml, Dune, Angstrom, …
 nix build            # ./result/bin/lox
-nix flake check      # build + CLI smoke + official suite
+nix flake check      # build + CLI smoke + official suite + learning demos
 ```
 
 ```bash

@@ -103,6 +103,7 @@ checks.conformance = runCommand { nativeBuildInputs = [ lox ]; }
 | Gate on unit tests | `doCheck = true` |
 | Gate on official Lox suite | `checks.conformance` running `lox-conformance` |
 | CLI smoke | `checks.cli-smoke` (exit 64 on bad arity) |
+| Learning demos stay buildable | `checks.learning-demos` builds and runs `examples/learning/` |
 
 Nix does not interpret Lox. It guarantees the *same Angstrom and compiler* that
 the guides and CI describe.
